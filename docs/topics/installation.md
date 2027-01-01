@@ -1,10 +1,11 @@
 # Installation
 
-Generally, extensions need to be installed into the same Python environment Salt uses.
+Install the extension into the Python environment Salt uses on every minion that manages
+RabbitMQ. It has no Python dependencies; the modules load where `rabbitmqctl` is on `PATH`.
 
 :::{tab} State
 ```yaml
-Install Salt Rabbitmq extension:
+Install Salt RabbitMQ extension:
   pip.installed:
     - name: saltext-rabbitmq
 ```

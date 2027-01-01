@@ -7,10 +7,67 @@ Salt Extension for managing RabbitMQ users, vhosts, policies, plugins, upstreams
 If you discover a security vulnerability, please refer
 to [Salt's security guide][security].
 
-## User Documentation
+## About
 
-For setup and usage instructions, please refer to the
-module docstrings (for now, documentation is coming!).
+This extension manages RabbitMQ through `rabbitmqctl` and `rabbitmq-plugins`. It was part of the
+SaltStack NG core until it was migrated into this extension, which provides:
+
+* the `rabbitmq` execution module;
+* the `rabbitmq_cluster`, `rabbitmq_plugin`, `rabbitmq_policy`, `rabbitmq_upstream`,
+  `rabbitmq_user` and `rabbitmq_vhost` state modules.
+
+Existing states and `rabbitmq.*` calls work as before. The modules have no Python dependencies;
+they load on minions where `rabbitmqctl` is on `PATH`.
+
+## Installation
+
+Install the extension into the Python environment of every minion that manages RabbitMQ:
+
+```bash
+salt-pip install saltext-rabbitmq
+```
+
+On Salt releases that still bundle the RabbitMQ modules, the Salt loader uses the modules from the
+extension instead of the built-in ones.
+
+## Usage
+
+Create a virtual host and a user with full permissions on it:
+
+```yaml
+app_vhost:
+  rabbitmq_vhost.present:
+    - name: app
+
+app_user:
+  rabbitmq_user.present:
+    - name: app
+    - password: secret
+    - tags:
+      - monitoring
+    - perms:
+      - app:
+        - '.*'
+        - '.*'
+        - '.*'
+    - require:
+      - rabbitmq_vhost: app_vhost
+```
+
+Query the broker from the command line:
+
+```bash
+salt '*' rabbitmq.list_users
+salt '*' rabbitmq.list_user_permissions app
+```
+
+Functions that parse version-specific output, such as `rabbitmq.list_policies`, read the
+RabbitMQ version from the installed `rabbitmq-server` package, so they expect RabbitMQ to be
+installed from a package.
+
+All functions and states are documented in their docstrings in
+[`src/saltext/rabbitmq`](https://github.com/SaltStackNG/saltext-rabbitmq/tree/main/src/saltext/rabbitmq),
+and `salt-call sys.doc rabbitmq` shows them on a minion.
 
 ## Contributing
 

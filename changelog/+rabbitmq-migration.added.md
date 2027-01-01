@@ -1,0 +1,1 @@
+Migrated the rabbitmq execution module and the rabbitmq_cluster, rabbitmq_plugin, rabbitmq_policy, rabbitmq_upstream, rabbitmq_user and rabbitmq_vhost state modules from the SaltStack NG core into this standalone extension, without behavioural changes.

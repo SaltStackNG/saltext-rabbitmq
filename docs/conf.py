@@ -171,6 +171,11 @@ intersphinx_mapping = {
 # ----- Autodoc Config ---------------------------------------------------------------------------------------------->
 autodoc_default_options = {"member-order": "bysource"}
 autodoc_mock_imports = ["salt"]
+
+# napoleon documents dunder functions that have a docstring by default, which
+# would list the __virtual__ loader hooks as part of the module API.
+napoleon_include_special_with_doc = False
+
 # <---- Autodoc Config -----------------------------------------------------------------------------------------------
 
 # Towncrier draft config
