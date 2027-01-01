@@ -4,6 +4,13 @@ This project uses [Semantic Versioning](https://semver.org/) - MAJOR.MINOR.PATCH
 
 # Changelog
 
+## 0.1.1 (2027-01-01)
+
+
+### Changed
+
+- Salt is no longer a hard dependency. It is expected to come from the target environment (the NG onedir or an OS package), so installing the extension no longer tries to pull Salt and its dependencies from PyPI. Install `saltext.rabbitmq[salt]` to opt in.
+
 ## 0.1.0 (2027-01-01)
 
 

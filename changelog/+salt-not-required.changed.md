@@ -1,1 +1,0 @@
-Salt is no longer a hard dependency. It is expected to come from the target environment (the NG onedir or an OS package), so installing the extension no longer tries to pull Salt and its dependencies from PyPI. Install `saltext.rabbitmq[salt]` to opt in.
