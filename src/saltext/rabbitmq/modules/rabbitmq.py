@@ -1,7 +1,23 @@
 """
-Module to provide RabbitMQ compatibility to Salt.
-Todo: A lot, need to add cluster support, logging, and minion configuration
-data.
+Manage RabbitMQ users, virtual hosts, permissions, policies, plugins,
+federation upstreams and clustering.
+
+The module runs ``rabbitmqctl`` and ``rabbitmq-plugins`` on the minion and
+loads only if ``rabbitmqctl`` is on ``PATH`` (on Windows, the RabbitMQ Server
+installation directory is read from the registry). It needs no Python
+dependencies.
+
+Functions that parse version-specific output, such as
+:py:func:`list_policies <saltext.rabbitmq.modules.rabbitmq.list_policies>`,
+read the RabbitMQ version from the installed ``rabbitmq-server`` package
+(``rabbitmq`` on FreeBSD) through ``pkg.version``, so they expect RabbitMQ
+to be installed from a package.
+
+.. note::
+
+    This module shipped with the Salt core before it moved to this extension.
+    The ``versionadded``, ``versionchanged`` and ``deprecated`` notes below
+    refer to Salt releases.
 """
 
 # This module was moved from Salt without logic changes. Keep it close to
@@ -575,7 +591,7 @@ def add_vhost(vhost, runas=None):
 
     .. code-block:: bash
 
-        salt '*' rabbitmq add_vhost '<vhost_name>'
+        salt '*' rabbitmq.add_vhost '<vhost_name>'
     """
     if runas is None and not salt.utils.platform.is_windows():
         runas = salt.utils.user.get_user()
@@ -873,13 +889,17 @@ def force_reset(runas=None):
 
 def list_queues(runas=None, *args):
     """
-    Returns queue details of the / virtual host
+    Returns queue details of the ``/`` virtual host.
+
+    The first positional argument is ``runas``, the user to run
+    ``rabbitmqctl`` as. Any further arguments are queue info items to list.
 
     CLI Example:
 
     .. code-block:: bash
 
-        salt '*' rabbitmq.list_queues messages consumers
+        salt '*' rabbitmq.list_queues
+        salt '*' rabbitmq.list_queues rabbitmq messages consumers
     """
     if runas is None and not salt.utils.platform.is_windows():
         runas = salt.utils.user.get_user()
@@ -892,16 +912,19 @@ def list_queues(runas=None, *args):
 
 def list_queues_vhost(vhost, runas=None, *args):
     """
-    Returns queue details of specified virtual host. This command will consider
-    first parameter as the vhost name and rest will be treated as
-    queueinfoitem. For getting details on vhost ``/``, use :mod:`list_queues
-    <salt.modules.rabbitmq.list_queues>` instead).
+    Returns queue details of the specified virtual host.
+
+    The first positional argument is the virtual host, the second is
+    ``runas``, the user to run ``rabbitmqctl`` as. Any further arguments are
+    queue info items to list. For the ``/`` virtual host, use
+    :py:func:`list_queues <saltext.rabbitmq.modules.rabbitmq.list_queues>`.
 
     CLI Example:
 
     .. code-block:: bash
 
-        salt '*' rabbitmq.list_queues messages consumers
+        salt '*' rabbitmq.list_queues_vhost myvhost
+        salt '*' rabbitmq.list_queues_vhost myvhost rabbitmq messages consumers
     """
     if runas is None and not salt.utils.platform.is_windows():
         runas = salt.utils.user.get_user()

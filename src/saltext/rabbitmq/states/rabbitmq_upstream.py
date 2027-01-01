@@ -15,6 +15,12 @@ Example:
       - max_hops: 1
 
 .. versionadded:: 3000
+
+.. note::
+
+    This module shipped with the Salt core before it moved to this extension.
+    The ``versionadded``, ``versionchanged`` and ``deprecated`` notes below
+    refer to Salt releases.
 """
 
 import json
