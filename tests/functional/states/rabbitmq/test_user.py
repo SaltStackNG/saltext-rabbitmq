@@ -7,6 +7,7 @@ Integration tests for the rabbitmq_user states
 # pylint: disable=unused-argument
 
 import logging
+from unittest.mock import patch
 
 import pytest
 from salt.utils.versions import Version
@@ -157,3 +158,24 @@ def test_absent(docker_cmd_run_all_wrapper, rabbitmq_container):
         "changes": {},
     }
     assert ret == expected
+
+
+def test_user_exists(rabbitmq_container):
+    """
+    Ported from Salt's ``tests/integration/modules/test_rabbitmq.py``
+    (``RabbitModuleTest.test_user_exists``), which needed ``rabbitmqctl``
+    on the test host and root.
+    """
+    assert rabbitmq.user_exists("null_user") is False
+
+
+def test_present(rabbitmq_container):
+    """
+    Ported from Salt's ``tests/integration/states/test_rabbitmq_user.py``
+    (``RabbitUserTestCase.test_present``): test mode reports the user it
+    would create.
+    """
+    with patch.dict(rabbitmq_user.__opts__, {"test": True}):
+        ret = rabbitmq_user.present("null_name")
+    assert not ret["result"]
+    assert "User 'null_name' is set to be created" in ret["comment"]

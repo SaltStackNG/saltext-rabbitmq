@@ -7,6 +7,7 @@ Integration tests for the rabbitmq_user states
 # pylint: disable=unused-argument
 
 import logging
+from unittest.mock import patch
 
 import pytest
 from salt.utils.versions import Version
@@ -89,3 +90,14 @@ def test_absent(docker_cmd_run_all_wrapper):
         "changes": {},
     }
     assert ret == expected
+
+
+def test_present(rabbitmq_container):
+    """
+    Ported from Salt's ``tests/integration/states/test_rabbitmq_vhost.py``
+    (``RabbitVHostTestCase.test_present``): test mode does not report
+    success for a virtual host that does not exist yet.
+    """
+    with patch.dict(rabbitmq_vhost.__opts__, {"test": True}):
+        ret = rabbitmq_vhost.present("null_host")
+    assert not ret["result"]
