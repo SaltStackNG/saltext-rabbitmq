@@ -263,7 +263,7 @@ class Tee:
 def _lint(session, rcfile, flags, paths, tee_output=True):
     _install_requirements(
         session,
-        install_salt=False,
+        install_salt=True,
         install_coverage_requirements=False,
         install_test_requirements=False,
         install_extras=["lint", "tests"],
