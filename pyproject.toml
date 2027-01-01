@@ -36,9 +36,7 @@ classifiers = [
 ]
 requires-python = ">= 3.10"
 dynamic = ["version"]
-dependencies = [
-    "salt>=3006",
-]
+dependencies = []
 
 [project.readme]
 file = "README.md"
@@ -49,7 +47,16 @@ Homepage = "https://github.com/SaltStackNG/saltext-rabbitmq"
 Source = "https://github.com/SaltStackNG/saltext-rabbitmq"
 Tracker = "https://github.com/SaltStackNG/saltext-rabbitmq/issues"
 
+# Salt is deliberately not a hard requirement: it is expected to be
+# provided by the target environment (onedir, OS package). Declaring
+# it as one would make pip resolve the preinstalled Salt's dependency
+# metadata, attempting to replace environment-provided dependencies
+# with PyPI releases or even upgrade Salt inside a onedir. The extra
+# allows opting in for pip-managed environments.
 [project.optional-dependencies]
+salt = [
+    "salt>=3006",
+]
 changelog = ["towncrier==25.8.0"]
 dev = [
     "nox[uv]>=2024.3,!=2025.05.01",
