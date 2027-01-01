@@ -6,6 +6,11 @@ from saltfactories.utils import random_string
 
 from saltext.rabbitmq import PACKAGE_ROOT
 
+
+def pytest_configure(config):  # pragma: no cover
+    config.addinivalue_line("markers", "slow_test: Mark test as being slow to run")
+
+
 # Reset the root logger to its default level(because salt changed it)
 logging.root.setLevel(logging.WARNING)
 
