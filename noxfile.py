@@ -32,11 +32,10 @@ SKIP_REQUIREMENTS_INSTALL = os.environ.get("SKIP_REQUIREMENTS_INSTALL", "0") == 
 EXTRA_REQUIREMENTS_INSTALL = os.environ.get("EXTRA_REQUIREMENTS_INSTALL")
 
 COVERAGE_REQUIREMENT = os.environ.get("COVERAGE_REQUIREMENT") or "coverage==7.14.3"
-SALT_REQUIREMENT = os.environ.get("SALT_REQUIREMENT") or "salt>=3006"
-if SALT_REQUIREMENT == "salt==master":
-    SALT_REQUIREMENT = "git+https://github.com/saltstack/salt.git@master"
-elif SALT_REQUIREMENT == "salt==ng-master":
-    # SaltStack NG is not published on PyPI; install it from the main branch.
+# The extension supports SaltStack NG only. NG is not published on PyPI;
+# install it from the main branch unless another requirement is given.
+SALT_REQUIREMENT = os.environ.get("SALT_REQUIREMENT") or "salt==ng-master"
+if SALT_REQUIREMENT == "salt==ng-master":
     SALT_REQUIREMENT = "salt @ git+https://github.com/SaltStackNG/salt.git@master"
 
 # Prevent Python from writing bytecode

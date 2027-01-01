@@ -13,7 +13,7 @@ license: apache
 loaders:
   - module
   - state
-max_salt_version: '3008'
+max_salt_version: '3009'
 no_saltext_namespace: false
 os_support:
   - Linux
@@ -23,7 +23,7 @@ package_name: rabbitmq
 project_name: rabbitmq
 python_requires: '3.10'
 relax_pylint: false
-salt_version: '3006'
+salt_version: '3009'
 source_url: https://github.com/SaltStackNG/saltext-rabbitmq
 ssh_fixtures: false
 summary: Salt Extension for managing RabbitMQ users, vhosts, policies, plugins, upstreams
