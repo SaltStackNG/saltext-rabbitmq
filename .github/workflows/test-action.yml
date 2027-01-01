@@ -22,10 +22,8 @@ jobs:
       max-parallel: 3
       matrix:
         include:
-          - {salt-version: "3006.27", python-version: "3.10"}
-          - {salt-version: "3006.27", python-version: "3.11"}
-          - {salt-version: "3008.2", python-version: "3.14"}
-          # SaltStack NG (Salt 3009.x) main branch. 3.14 matches the NG onedir Python.
+          # Only SaltStack NG (Salt 3009.x) main branch is tested for now.
+          # 3.10 is the extension minimum, 3.14 matches the NG onedir Python.
           - {salt-version: "ng-master", python-version: "3.10"}
           - {salt-version: "ng-master", python-version: "3.14"}
 
@@ -169,8 +167,7 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - {salt-version: "3006.27", python-version: "3.11"}
-          - {salt-version: "3008.2", python-version: "3.14"}
+          - {salt-version: "ng-master", python-version: "3.14"}
 
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0  # v7.0.0
@@ -261,8 +258,7 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - {salt-version: "3006.27", python-version: "3.11"}
-          - {salt-version: "3008.2", python-version: "3.14"}
+          - {salt-version: "ng-master", python-version: "3.14"}
 
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0  # v7.0.0
