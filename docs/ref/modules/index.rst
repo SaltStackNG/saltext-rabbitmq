@@ -9,4 +9,4 @@ _________________
 .. autosummary::
     :toctree:
 
-    rabbitmq_mod
+    rabbitmq

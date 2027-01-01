@@ -9,4 +9,9 @@ _____________
 .. autosummary::
     :toctree:
 
-    rabbitmq_mod
+    rabbitmq_cluster
+    rabbitmq_plugin
+    rabbitmq_policy
+    rabbitmq_upstream
+    rabbitmq_user
+    rabbitmq_vhost
